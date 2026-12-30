@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>曼谷行程儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fa,#14090f);--ink:light-dark(#21121a,#f8eef3);--mute:light-dark(#7a6570,#bca9b3);
+--card:light-dark(#ffffff,#22131b);--line:light-dark(#f1dbe5,#3a2430);
+--pink:light-dark(#d4006f,#ff4fa3);--pinkSoft:light-dark(#ffe3f0,#3d0f26);
+--gold:light-dark(#a86e00,#ffc94d);--goldSoft:light-dark(#fff1cc,#3a2a06);
+--teal:light-dark(#08736c,#5ed8cd);--tealSoft:light-dark(#dcf5f2,#0c2c2a);
+--red:light-dark(#c8102e,#ff7085);--redSoft:light-dark(#ffe4e8,#3f0d17);
+--shadow:light-dark(0 6px 24px rgb(160 0 80 / .10),0 6px 24px rgb(0 0 0 / .4))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,4vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1000px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.1}
+h2{font-size:clamp(22px,4.5vw,28px);font-weight:900;margin-bottom:16px}
+.hero{position:relative;background:#c8006a;color:#fff;overflow:hidden;padding-bottom:0}
+.hero svg.art{display:block;width:100%;height:auto;margin-top:6px}
+.hero h1{font-size:clamp(34px,8vw,52px);font-weight:900;letter-spacing:.02em}
+.hero .sub{margin:8px 0 0;font-size:16px;opacity:.95}
+.strip{background:#8f004b;color:#fff}
+.days{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding-block:12px}
+.days a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;color:#fff;text-decoration:none;border-radius:12px;font-size:12px;line-height:1.15;background:rgb(255 255 255 / .12)}
+.days a b{font:600 16px Kanit,sans-serif}
+.days a.past{opacity:.5}
+.days a.now{background:#ffc94d;color:#4a2300}
+.nowgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:760px){.nowgrid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.eyebrow{font-size:14px;color:var(--mute);margin:0 0 2px}
+.dayttl{font-size:22px;font-weight:900;margin:0 0 4px}
+.next{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center;background:linear-gradient(135deg,#ffcf5a,#ffb02e);color:#3b1d00;border-radius:16px;padding:16px 18px;margin:14px 0 6px}
+.next .t{font:700 clamp(34px,9vw,46px)/1 Kanit,sans-serif;grid-row:span 2}
+.next .n{font-weight:900;font-size:18px;line-height:1.3}
+.next .c{font-size:14px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0 2px}
+.bar i{display:block;height:100%;background:var(--pink);border-radius:99px}
+ol.tl{list-style:none;margin:8px 0 0;padding:0;position:relative}
+ol.tl li{position:relative;display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:12px;padding:9px 0 9px 0}
+ol.tl li::before{content:"";position:absolute;left:4.95em;top:0;bottom:0;width:2px;background:var(--line)}
+ol.tl li::after{content:"";position:absolute;left:calc(4.95em - 5px);top:17px;width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--pink)}
+ol.tl li:first-child::before{top:17px}ol.tl li:last-child::before{bottom:calc(100% - 17px)}
+ol.tl .tm{font:600 15px Kanit,"Noto Sans TC",sans-serif;color:var(--pink);padding-top:2px;text-align:right}
+ol.tl .bd{padding-left:14px}
+ol.tl .pl{font-weight:700;line-height:1.35}
+ol.tl .nt{font-size:14px;color:var(--mute);margin-top:2px}
+ol.tl li.done{opacity:.45}
+ol.tl li.done::after{background:var(--pink)}
+ol.tl li.cur::after{background:#ffc94d;border-color:#ffc94d;box-shadow:0 0 0 4px rgb(255 201 77 / .35)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:2px;white-space:nowrap;line-height:1.5}
+.ok{background:var(--tealSoft);color:var(--teal)}
+.no{background:var(--redSoft);color:var(--red)}
+.fam{background:var(--goldSoft);color:var(--gold)}
+.todoBand{background:var(--redSoft)}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.todo .card{display:flex;flex-direction:column;gap:4px}
+.todo .when{font:700 15px Kanit,"Noto Sans TC",sans-serif;color:var(--red)}
+.todo h3{font-size:18px;font-weight:900;line-height:1.3}
+.todo p{margin:0;font-size:15px;color:var(--mute)}
+.todo .tel{color:var(--ink);font-size:16px}
+.hint{margin:16px 0 0;font-size:15px}
+.dlist{display:grid;gap:12px}
+details.card{padding:0}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:64px}
+summary::-webkit-details-marker{display:none}
+.badge{flex:none;width:52px;height:52px;border-radius:14px;background:var(--pinkSoft);color:var(--pink);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.badge b{font:700 18px Kanit,sans-serif}
+.badge span{font-size:12px;margin-top:3px}
+details.isnow .badge{background:#ffc94d;color:#4a2300}
+details.ispast .badge{opacity:.55}
+.sm{display:flex;flex-direction:column;gap:2px}
+.sm .th{font-weight:900;font-size:17px;line-height:1.3}
+.sm .ct{font-size:13px;color:var(--mute)}
+summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details .inner{padding:0 18px 14px}
+.bk{display:grid;gap:10px}
+.bk .row{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.bk .dt{font:700 16px Kanit,sans-serif;color:var(--pink)}
+.bk .nm{font-weight:700;line-height:1.35}
+.bk .nt{font-size:14px;color:var(--mute);margin-top:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:11px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0;padding-top:0}
+.list b{display:block;line-height:1.35}
+.list span{font-size:15px;color:var(--mute)}
+.tel{font:600 16px Kanit,sans-serif;white-space:nowrap;color:var(--pink);text-decoration:none}
+.sos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sos span{background:var(--redSoft);color:var(--red);border-radius:10px;padding:4px 10px;font-size:14px}
+.sos b{display:inline;font:700 16px Kanit,sans-serif}
+footer{font-size:14px;color:var(--mute);text-align:center}
+:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}summary::after{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>曼谷行程</h1>
+  <p class="sub" id="sub">12/26–1/2｜8 人｜住 College Haus</p>
+ </div>
+ <svg class="art" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8006a"/><stop offset="1" stop-color="#ff7a59"/></linearGradient>
+   <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6b"/><stop offset="1" stop-color="#8f004b"/></linearGradient>
+  </defs>
+  <rect width="400" height="120" fill="url(#sky)"/>
+  <circle cx="300" cy="62" r="26" fill="#ffd36b"/>
+  <path d="M0 86 Q60 80 120 84 T240 82 T400 84 V120 H0Z" fill="#a3105c" opacity=".55"/>
+  <g fill="#6e0039">
+   <path d="M150 88 L156 58 L159 58 L161 40 L163 40 L165 22 L166 10 L167 22 L169 40 L171 40 L173 58 L176 58 L182 88Z"/>
+   <path d="M124 88 L128 70 L130 70 L132 58 L134 52 L136 58 L138 70 L140 70 L144 88Z"/>
+   <path d="M188 88 L192 70 L194 70 L196 58 L198 52 L200 58 L202 70 L204 70 L208 88Z"/>
+   <path d="M108 88 L111 78 L113 72 L115 78 L118 88Z"/>
+   <path d="M214 88 L217 78 L219 72 L221 78 L224 88Z"/>
+   <rect x="100" y="86" width="132" height="4"/>
+  </g>
+  <g fill="#ffd36b" opacity=".55"><rect x="160" y="60" width="12" height="1.5"/><rect x="162" y="42" width="8" height="1.5"/><rect x="131" y="70" width="10" height="1.5"/><rect x="195" y="70" width="10" height="1.5"/></g>
+  <rect y="90" width="400" height="30" fill="url(#riv)"/>
+  <g fill="#ffd36b" opacity=".5"><rect x="270" y="96" width="60" height="2" rx="1"/><rect x="284" y="103" width="34" height="2" rx="1"/><rect x="292" y="110" width="18" height="2" rx="1"/></g>
+  <g transform="translate(40 98)"><path d="M0 4 Q30 12 70 4 L66 0 Q30 6 4 0Z" fill="#3a0020"/><rect x="26" y="-6" width="20" height="6" rx="2" fill="#ffc94d"/><path d="M70 4 L80 -4" stroke="#3a0020" stroke-width="2"/></g>
+ </svg>
+</header>
+<nav class="strip band" style="padding-block:0" aria-label="跳到某一天"><div class="wrap days" id="days"></div></nav>
+
+<section class="band">
+ <div class="wrap nowgrid">
+  <div class="card" id="todayBox"></div>
+  <div class="card" id="tomBox"></div>
+ </div>
+</section>
+
+<section class="band todoBand" id="todo">
+ <div class="wrap">
+  <h2>還沒訂的 2 個位子</h2>
+  <div class="todo" id="todoList"></div>
+  <p class="hint">兩家線上都訂不到 8 人，可以請飯店櫃台幫忙打電話。</p>
+ </div>
+</section>
+
+<section class="band" id="all">
+ <div class="wrap">
+  <h2>每天行程</h2>
+  <div class="dlist" id="allDays"></div>
+ </div>
+</section>
+
+<section class="band" id="book" style="padding-top:0">
+ <div class="wrap">
+  <h2>訂位一覽</h2>
+  <div class="bk" id="bkList"></div>
+ </div>
+</section>
+
+<section class="band" id="info" style="padding-top:0">
+ <div class="wrap cols">
+  <div class="card">
+   <h2>重要地址電話</h2>
+   <ul class="list">
+    <li><b>飯店 College Haus</b><span>438/17 Chawakun Alley（勝利紀念碑旁）</span><br><a class="tel" href="tel:+66832791111">+66 83 279 1111</a></li>
+    <li><b>Health Land Asoke</b><span>55/5 Sukhumvit 21</span><br><a class="tel" href="tel:+6622611110">+66 2 261 1110</a></li>
+    <li><b>建興酒家 Banthat Thong 店</b><span>895/6-21 Banthat Thong Rd，小心仿冒店 Somboondee</span></li>
+    <li><b>上味泰 Savoey</b><span>The Mercury Ville at Chidlom 2 樓</span></li>
+    <li><b>Pae Krung Kao</b><a class="tel" href="tel:+66886491347">+66 88 649 1347</a></li>
+    <li><b>Let's Relax The Market</b><a class="tel" href="tel:+6622095199">+66 2 209 5199</a></li>
+    <li><b>泰國緊急電話</b><div class="sos"><span>觀光警察 <b>1155</b></span><span>警察 <b>191</b></span><span>救護車 <b>1669</b></span></div></li>
+   </ul>
+  </div>
+  <div class="card">
+   <h2>要記得的事</h2>
+   <ul class="list">
+    <li><b>寺廟服裝</b><span>長褲或過膝裙、有袖上衣，破洞褲不行。12/28 水門寺、12/29 龍婆雷、12/30 鄭王廟都要。</span></li>
+    <li><b>帶泰銖現金</b><span>Pae Krung Kao 只收現金、鄭王廟門票 200、渡輪約 5、夜市和船麵。</span></li>
+    <li><b>Grab</b><span>8 個人叫 2 台；跨年夜和元旦晚上會很難叫。</span></li>
+    <li><b>1/1 元旦營業</b><span>水門市場、Big C、按摩和餐廳元旦可能縮短營業，出門前先確認。</span></li>
+    <li><b>阿嬤</b><span>自備輪椅；泰航已確認回程有輪椅協助，報到時再跟櫃台說一次。淹水的地方不要推輪椅過去。</span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band">家人版行程，12/30 晚上更新</footer>
+
+<script>
+{
+const S={ok:'已訂',no:'還沒訂',fam:'姊姊安排'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=k=>k?`<span class="chip ${k}">${S[k]}</span>`:'';
+const D=[
+ {d:'2026-12-26',w:'六',th:'抵達、入住、東北菜',it:[
+  ['19:45','抵達曼谷機場','開 eSIM，換一點小鈔'],
+  ['21:00','College Haus check-in','check-in 只到 22:30，先放行李'],
+  ['21:30','Laab Ubon 東北菜','不點生醃，laab 要說「熟的」']]},
+ {d:'2026-12-27',w:'日',th:'週末市集、按摩、夜市',it:[
+  ['上午','洽圖洽週末市集','MRT Chatuchak Park 站；太熱改去 ddMALL'],
+  ['12:30','Here Hai 蟹肉炒飯','12:00 前離開市集，14:30 前一定要到'],
+  ['14:00','Terminal 21','頂樓 Pier 21 美食街，17:30 先吃一點墊胃'],
+  ['18:30','Health Land Asoke 按摩','18:15 走過去；遲到 15 分鐘不退','ok'],
+  ['20:45','喬德夜市 Jodd Fairs','Grab 要設 Ratchada 店']]},
+ {d:'2026-12-28',w:'一',th:'包車：水上市場、吞武里、金色大佛',it:[
+  ['07:30','包車出發','不去美功，直接開到丹嫩莎朵，約 1.5 小時','fam'],
+  ['09:00','丹嫩莎朵水上市場','搭船約 1 小時，船費先問清楚；越早去攤位越多'],
+  ['11:00','往吞武里','車程約 1–1.5 小時，車上休息'],
+  ['12:30','吞武里海鮮市場','吃河蝦、泰國蝦；晚上還有建興，別吃太撐'],
+  ['14:00','水門寺金色大佛＋Uruea Café','要穿過膝、有袖'],
+  ['15:30','回飯店休息','跨年前後塞車，回程多抓'],
+  ['18:30','建興酒家 Banthat Thong 店','8 人包廂','ok']]},
+ {d:'2026-12-29',w:'二',th:'包車：大城',it:[
+  ['08:30','包車出發','早餐自理','fam'],
+  ['10:00','大城動物園','記得防曬'],
+  ['12:15','龍婆雷 Wat Tako','寺廟服裝規定照樣適用'],
+  ['13:30','Pae Krung Kao 河景午餐','只收現金；備案 Ayutthayarom','no'],
+  ['16:00','城堡夜市 DanNeramit','可能改名 Liab Duan DanNeramit，先看地圖'],
+  ['19:00','BTS 回飯店','Ha Yaek Lat Phrao 站到勝利紀念碑站']]},
+ {d:'2026-12-30',w:'三',th:'暹羅、鄭王廟泰服、ICONSIAM',it:[
+  ['10:00','暹羅商圈逛街','BTS 勝利紀念碑站到 Siam 站 3 站'],
+  ['12:00','上味泰 Savoey 午餐','原訂 18:00，改中午吃','ok'],
+  ['13:30','Grab 去泰服店','Bangkok & Blush，在鄭王廟後面'],
+  ['14:15','換泰服、鄭王廟拍照','最後入場約 17:30；門票 200 泰銖現金','ok'],
+  ['17:30','還泰服，Grab 去 ICONSIAM','約 10 分鐘'],
+  ['18:00','ICONSIAM 晚餐、噴泉、無人機','鄭王廟 21:00 有 1,000 架無人機'],
+  ['21:30','Grab 回飯店','8 人叫 2 台']]},
+ {d:'2026-12-31',w:'四',th:'老城散步、跨年',it:[
+  ['11:00','Grab 出發','睡飽再出門'],
+  ['11:30','Talat Noi 鴨肉麵、米粉湯',''],
+  ['12:30','Talat Noi、蘇恆泰宅邸',''],
+  ['15:00','Song Wat 路','體力留給跨年'],
+  ['17:00','中國城耀華力路','人多顧好隨身物品'],
+  ['20:00','走去 River City','跨年夜用走的比 Grab 快'],
+  ['21:00','River City 頂樓跨年','Ticketmelon 電子票 8 張；散場走去 MRT Hua Lamphong','ok']]},
+ {d:'2027-01-01',w:'五',th:'船麵、自由時間、Shopping',it:[
+  ['10:30','勝利紀念碑船麵巷','早午餐，帶現金'],
+  ['11:30','自由時間','逛街、休息，或去想再去的地方'],
+  ['13:30','Mitr Street 午餐','Tha Tien；確認元旦有營業','no'],
+  ['15:00','四面佛','Grab 約 30 分鐘'],
+  ['15:30','水門市場、百貨','元旦可能提早關門'],
+  ['17:30',"Let's Relax 腳底按摩",'The Market 4 樓，1 小時','no'],
+  ['18:30','晚餐','Chidlom／Pratunam 一帶，待定'],
+  ['19:30','Big C 買伴手禮','買完 Grab 回飯店整理行李']]},
+ {d:'2027-01-02',w:'六',th:'回台',it:[
+  ['05:25','Rex 到素萬那普機場','先退房，Grab 去機場'],
+  ['08:25','Rex 搭長榮回台','13:05 到桃園第二航廈','ok'],
+  ['08:30','家人退房，Grab 去機場',''],
+  ['11:55','家人搭泰航回台','阿嬤有輪椅協助','ok']]}
+];
+const TODO=[
+ {w:'1/1（五）13:30',n:'Mitr Street 午餐',p:'',x:'線上沒有 8 人位子，請飯店櫃台幫忙打電話，順便問元旦有沒有開。'},
+ {w:'1/1（五）17:30',n:"Let's Relax 腳底按摩",p:'+66 2 209 5199',x:'1 小時，要至少前一天打電話約時段，順便問元旦營業時間。'}
+];
+const BK=[
+ ['12/27','Health Land Asoke 按摩 8 人','ok','18:30；3 位 Klook、5 位現場付'],
+ ['12/28','包車：水上市場、吞武里、水門寺','fam','07:30 出發'],
+ ['12/28','建興酒家 8 人包廂','ok','18:30'],
+ ['12/29','包車：大城','fam','08:30 出發'],
+ ['12/29','Pae Krung Kao 8 人','no','13:30，打電話訂'],
+ ['12/30','Savoey 8 人','ok','改中午 12:00 吃'],
+ ['12/30','Bangkok & Blush 泰服 8 人','ok','Klook 電子憑證，每人一個 QR Code'],
+ ['12/31','River City 頂樓跨年 8 張','ok','Ticketmelon 電子票'],
+ ['1/1','Mitr Street 8 人','no','13:30 午餐，電話待查'],
+ ['1/1',"Let's Relax 8 人",'no','17:30，打電話約時段'],
+ ['1/2','Rex 長榮回台','ok','08:25 起飛'],
+ ['1/2','阿嬤泰航輪椅協助','ok','泰航來信確認去回程都有']
+];
+const md=d=>{const p=d.split('-');return (+p[1])+'/'+(+p[2])};
+const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+const g=t=>parts.find(p=>p.type===t).value;
+const today=`${g('year')}-${g('month')}-${g('day')}`, nowMin=(+g('hour'))*60+(+g('minute'));
+const toMin=t=>/^\d\d:\d\d$/.test(t)?(+t.slice(0,2))*60+(+t.slice(3)):null;
+const idx=D.findIndex(x=>x.d===today);
+const curOf=day=>{let c=-1;day.it.forEach((r,i)=>{const m=toMin(r[0]);if(m!==null&&m<=nowMin)c=i});return c};
+const rows=(day,live)=>{
+ const cur=live?curOf(day):-1;
+ return day.it.map((r,i)=>{
+  let c='';
+  if(live&&cur>=0){if(i<cur)c='done';else if(i===cur)c='cur';}
+  return `<li class="${c}"><span class="tm">${esc(r[0])}</span><div class="bd"><div class="pl">${esc(r[1])}${chip(r[3])}</div>${r[2]?`<div class="nt">${esc(r[2])}</div>`:''}</div></li>`}).join('');
+};
+const dur=m=>m>=60?`${Math.floor(m/60)} 小時 ${m%60} 分`:`${m} 分`;
+document.getElementById('days').innerHTML=D.map((x,i)=>`<a href="#d${i}" class="${idx>=0&&i<idx?'past':''}${i===idx?' now':''}"><b>${md(x.d)}</b>${x.w}</a>`).join('');
+const tb=document.getElementById('todayBox'), mb=document.getElementById('tomBox');
+if(idx>=0){
+ const day=D[idx];
+ const nxt=day.it.find(r=>{const m=toMin(r[0]);return m!==null&&m>nowMin});
+ const cur=curOf(day);
+ const pct=Math.round(Math.max(0,cur+1)/day.it.length*100);
+ document.getElementById('sub').textContent=`第 ${idx+1} 天，共 8 天｜曼谷現在 ${g('hour')}:${g('minute')}`;
+ tb.innerHTML=`<p class="eyebrow">今天 ${md(day.d)}（${day.w}）</p><h3 class="dayttl">${esc(day.th)}</h3>`+
+  (nxt?`<div class="next"><div class="t">${esc(nxt[0])}</div><div class="n">下一站：${esc(nxt[1])}</div><div class="c">還有 ${dur(toMin(nxt[0])-nowMin)}${nxt[2]?'｜'+esc(nxt[2]):''}</div></div>`
+      :(cur>=0?`<div class="next"><div class="t">${esc(day.it[cur][0])}</div><div class="n">現在：${esc(day.it[cur][1])}</div><div class="c">今天最後一站，玩得開心</div></div>`:''))+
+  `<div class="bar" aria-label="今天進度"><i style="width:${pct}%"></i></div><ol class="tl">${rows(day,true)}</ol>`;
+ const t=D[idx+1];
+ mb.innerHTML=t?`<p class="eyebrow">明天 ${md(t.d)}（${t.w}）</p><h3 class="dayttl">${esc(t.th)}</h3><ol class="tl">${rows(t,false)}</ol>`
+  :`<p class="eyebrow">明天</p><h3 class="dayttl">回到台灣</h3><p>一路順風，辛苦了。</p>`;
+}else if(today<D[0].d){
+ tb.innerHTML=`<p class="eyebrow">還沒出發</p><h3 class="dayttl">12/26 晚上抵達曼谷</h3><ol class="tl">${rows(D[0],false)}</ol>`;
+ mb.innerHTML=`<p class="eyebrow">第二天 12/27</p><h3 class="dayttl">${esc(D[1].th)}</h3><ol class="tl">${rows(D[1],false)}</ol>`;
+}else{
+ tb.innerHTML=`<p class="eyebrow">行程結束</p><h3 class="dayttl">曼谷 8 天都走完了</h3><p>下面還留著每天的行程，想回味可以往下看。</p>`;
+ mb.style.display='none';
+}
+document.getElementById('todoList').innerHTML=TODO.map(x=>`<div class="card"><div class="when">${esc(x.w)}</div><h3>${esc(x.n)}</h3>${x.p?`<span class="tel">${esc(x.p)}</span>`:''}<p>${esc(x.x)}</p></div>`).join('');
+document.getElementById('allDays').innerHTML=D.map((x,i)=>{
+ const n=x.it.filter(r=>r[3]==='no').length;
+ return `<details id="d${i}" class="card${i===idx?' isnow':''}${idx>=0&&i<idx?' ispast':''}"${i===idx?' open':''}><summary><span class="badge"><b>${md(x.d)}</b><span>週${x.w}</span></span><span class="sm"><span class="th">${esc(x.th)}</span><span class="ct">${i===idx?'今天｜':''}${x.it.length} 個行程${n?`｜${n} 個還沒訂`:''}</span></span></summary><div class="inner"><ol class="tl">${rows(x,i===idx)}</ol></div></details>`}).join('');
+document.getElementById('bkList').innerHTML=BK.map(r=>`<div class="row"><span class="dt">${esc(r[0])}</span><div><div class="nm">${esc(r[1])}</div><div class="nt">${esc(r[3])}</div></div>${chip(r[2])}</div>`).join('');
+document.querySelectorAll('.days a').forEach(a=>a.addEventListener('click',()=>{const el=document.querySelector(a.getAttribute('href'));if(el)el.open=true;}));
+}
+</script>
+</body>
+</html>
